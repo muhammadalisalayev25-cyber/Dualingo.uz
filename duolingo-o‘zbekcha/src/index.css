@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+:root {
+  --color-owl: #58cc02;
+  --color-tree-frog: #58a700;
+  --color-sea-sponge: #d7ffb8;
+  --color-macaw: #1cb0f6;
+  --color-whale: #1899d6;
+  --color-iguana: #ddf4ff;
+  --color-bee: #ffc800;
+  --color-camel: #e7a601;
+  --color-fox: #ff9600;
+  --color-guinea-pig: #cd7900;
+  --color-cardinal: #ff4b4b;
+  --color-fire-ant: #ea2b2b;
+  --color-walking-fish: #ffdfe0;
+  --color-beetle: #ce82ff;
+  --color-betta: #9069cd;
+  --color-eel: #4b4b4b;
+  --color-black-text: #3c3c3c;
+  --color-wolf: #777777;
+  --color-hare: #afafaf;
+  --color-swan: #e5e5e5;
+  --color-polar: #f7f7f7;
+  --color-snow: #ffffff;
+  --color-rookie: #00af85;
+  --color-rookie-dark: #008a69;
+  --color-explorer: #ff64bf;
+  --color-explorer-dark: #d9469e;
+
+  --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-snow);
+    color: var(--color-black-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  button,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.duo-node-offset {
+  transform: translateX(calc(var(--node-offset, 0px) * 0.62));
+}
+
+@media (min-width: 640px) {
+  .duo-node-offset {
+    transform: translateX(var(--node-offset, 0px));
+  }
+}
+
+.duo-btn-green {
+  background-color: var(--color-owl);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--color-tree-frog);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+.duo-btn-green:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.duo-btn-green:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-tree-frog);
+}
+
+.duo-btn-blue {
+  background-color: var(--color-macaw);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--color-whale);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+.duo-btn-blue:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.duo-btn-blue:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-whale);
+}
+
+.duo-btn-purple {
+  background-color: var(--color-beetle);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--color-betta);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+.duo-btn-purple:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.duo-btn-purple:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-betta);
+}
+
+.duo-btn-gold {
+  background-color: var(--color-bee);
+  color: #8c4103;
+  box-shadow: 0 4px 0 var(--color-camel);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+.duo-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+.duo-btn-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-camel);
+}
+
+.duo-btn-red {
+  background-color: var(--color-cardinal);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--color-fire-ant);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+.duo-btn-red:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.duo-btn-red:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-fire-ant);
+}
+
+.duo-btn-outline {
+  background-color: #ffffff;
+  color: var(--color-macaw);
+  border: 2px solid var(--color-swan);
+  box-shadow: 0 3px 0 var(--color-swan);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+.duo-btn-outline:hover:not(:disabled) {
+  background-color: var(--color-polar);
+}
+.duo-btn-outline:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-swan);
+}
+
+.duo-tile {
+  background-color: #ffffff;
+  border: 2px solid var(--color-swan);
+  box-shadow: 0 3px 0 var(--color-swan);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.duo-tile:hover:not(:disabled) {
+  background-color: #f7f7f7;
+}
+.duo-tile:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-swan);
+}
+
+.duo-tile-selected {
+  background-color: var(--color-iguana);
+  border: 2px solid var(--color-macaw);
+  box-shadow: 0 3px 0 var(--color-whale);
+  color: var(--color-whale);
+}
+
+.duo-tile-correct {
+  background-color: var(--color-sea-sponge);
+  border: 2px solid var(--color-owl);
+  box-shadow: 0 3px 0 var(--color-tree-frog);
+  color: #3d7500;
+}
+
+.duo-tile-wrong {
+  background-color: var(--color-walking-fish);
+  border: 2px solid var(--color-cardinal);
+  box-shadow: 0 3px 0 var(--color-fire-ant);
+  color: #b81e1e;
+}
+
+@keyframes duo-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes duo-tooltip-bounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0px);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes duo-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes duo-owl-breathe {
+  0%, 100% {
+    transform: scaleY(1) translateY(0);
+  }
+  50% {
+    transform: scaleY(1.03) translateY(-3px);
+  }
+}
+
+@keyframes duo-wing-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-16deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes duo-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-duo-float {
+  animation: duo-float 2.6s ease-in-out infinite;
+}
+.animate-duo-tooltip {
+  animation: duo-tooltip-bounce 1.8s ease-in-out infinite;
+}
+.animate-duo-pop {
+  animation: duo-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-duo-owl {
+  animation: duo-owl-breathe 2.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.animate-duo-wing {
+  animation: duo-wing-wave 1.8s ease-in-out infinite;
+  transform-origin: 35% 45%;
+}
+.animate-duo-slide-up {
+  animation: duo-slide-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-duo-float,
+  .animate-duo-tooltip,
+  .animate-duo-pop,
+  .animate-duo-owl,
+  .animate-duo-wing,
+  .animate-duo-slide-up {
+    animation: none !important;
+  }
+}

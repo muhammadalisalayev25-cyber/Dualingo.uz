@@ -1,0 +1,121 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= 80));
+    }
+
+    function isValidUserProgress(data) {
+      return data.keys().hasAll([
+          'ownerId', 'profileName', 'profileHandle', 'uiLanguage', 'activeCourse',
+          'xp', 'todayXp', 'todayLessons', 'todayPerfectLessons', 'streak',
+          'streakFrozen', 'gems', 'hearts', 'maxHearts', 'doubleXpLessons',
+          'soundEnabled', 'completedNodeIds', 'claimedChestIds', 'claimedQuestIds',
+          'lastStudyDate', 'section2UzUnlocked', 'section2EnUnlocked',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'profileName', 'profileHandle', 'uiLanguage', 'activeCourse',
+          'xp', 'todayXp', 'todayLessons', 'todayPerfectLessons', 'streak',
+          'streakFrozen', 'gems', 'hearts', 'maxHearts', 'doubleXpLessons',
+          'soundEnabled', 'completedNodeIds', 'claimedChestIds', 'claimedQuestIds',
+          'lastStudyDate', 'section2UzUnlocked', 'section2EnUnlocked',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.profileName is string && data.profileName.size() >= 1 && data.profileName.size() <= 60
+        && data.profileHandle is string && data.profileHandle.size() >= 2 && data.profileHandle.size() <= 40 && data.profileHandle.matches('^@[a-zA-Z0-9_\\.\\-]+$')
+        && data.uiLanguage is string && data.uiLanguage in ['uz', 'en']
+        && data.activeCourse is string && data.activeCourse in ['uz', 'en']
+        && data.xp is number && data.xp >= 0 && data.xp <= 10000000
+        && data.todayXp is number && data.todayXp >= 0 && data.todayXp <= 100000
+        && data.todayLessons is number && data.todayLessons >= 0 && data.todayLessons <= 10000
+        && data.todayPerfectLessons is number && data.todayPerfectLessons >= 0 && data.todayPerfectLessons <= 10000
+        && data.streak is number && data.streak >= 0 && data.streak <= 36500
+        && data.streakFrozen is bool
+        && data.gems is number && data.gems >= 0 && data.gems <= 10000000
+        && data.hearts is number && data.hearts >= 0 && data.hearts <= 5
+        && data.maxHearts is number && data.maxHearts == 5
+        && data.doubleXpLessons is number && data.doubleXpLessons >= 0 && data.doubleXpLessons <= 1000
+        && data.soundEnabled is bool
+        && isBoundedStringList(data.completedNodeIds, 200)
+        && isBoundedStringList(data.claimedChestIds, 100)
+        && isBoundedStringList(data.claimedQuestIds, 50)
+        && data.lastStudyDate is string && data.lastStudyDate.size() <= 10
+        && data.section2UzUnlocked is bool
+        && data.section2EnUnlocked is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProgress(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProgress(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'profileName', 'profileHandle', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'uiLanguage', 'activeCourse', 'soundEnabled', 'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'xp', 'todayXp', 'todayLessons', 'todayPerfectLessons',
+            'streak', 'streakFrozen', 'gems', 'hearts', 'doubleXpLessons',
+            'completedNodeIds', 'claimedChestIds', 'claimedQuestIds',
+            'lastStudyDate', 'section2UzUnlocked', 'section2EnUnlocked',
+            'uiLanguage', 'activeCourse', 'soundEnabled', 'profileName',
+            'profileHandle', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(userId) && isOwner(userId);
+    }
+  }
+}

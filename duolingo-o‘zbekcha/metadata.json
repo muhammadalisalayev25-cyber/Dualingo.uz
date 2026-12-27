@@ -1,0 +1,6 @@
+{
+  "name": "Duolingo O‘zbekcha",
+  "description": "Duolingo bilan o‘zbek va ingliz tillarini qiziqarli darslar, talaffuz mashqlari va kundalik vazifalar orqali o‘rganing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

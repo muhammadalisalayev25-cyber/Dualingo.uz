@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Private authenticated learner profile and cross-device progress state for Duolingo Uzbek.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated user UID matching document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "profileName": {
+          "type": "string",
+          "description": "Display name shown in the learner profile.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "profileHandle": {
+          "type": "string",
+          "description": "Learner handle starting with @.",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^@[a-zA-Z0-9_\\.\\-]+$"
+        },
+        "uiLanguage": {
+          "type": "string",
+          "enum": ["uz", "en"],
+          "description": "Selected interface language."
+        },
+        "activeCourse": {
+          "type": "string",
+          "enum": ["uz", "en"],
+          "description": "Currently selected language course."
+        },
+        "xp": {
+          "type": "number",
+          "description": "Total accumulated experience points."
+        },
+        "todayXp": {
+          "type": "number",
+          "description": "Experience points earned today."
+        },
+        "todayLessons": {
+          "type": "number",
+          "description": "Lessons completed today."
+        },
+        "todayPerfectLessons": {
+          "type": "number",
+          "description": "Perfect lessons completed today."
+        },
+        "streak": {
+          "type": "number",
+          "description": "Consecutive study days count."
+        },
+        "streakFrozen": {
+          "type": "boolean",
+          "description": "Whether Streak Freeze protection is active."
+        },
+        "gems": {
+          "type": "number",
+          "description": "Current gem balance."
+        },
+        "hearts": {
+          "type": "number",
+          "description": "Current hearts count (0 to 5)."
+        },
+        "maxHearts": {
+          "type": "number",
+          "description": "Maximum hearts allowed (always 5)."
+        },
+        "doubleXpLessons": {
+          "type": "number",
+          "description": "Remaining lessons with 2x XP boost."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether sound effects are enabled."
+        },
+        "completedNodeIds": {
+          "type": "array",
+          "description": "Bounded list of completed lesson node IDs (max 200)."
+        },
+        "claimedChestIds": {
+          "type": "array",
+          "description": "Bounded list of opened chest IDs (max 100)."
+        },
+        "claimedQuestIds": {
+          "type": "array",
+          "description": "Bounded list of claimed daily quest IDs (max 50)."
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "description": "ISO date string YYYY-MM-DD or empty string.",
+          "maxLength": 10
+        },
+        "section2UzUnlocked": {
+          "type": "boolean",
+          "description": "Whether Section 2 of the Uzbek course is unlocked."
+        },
+        "section2EnUnlocked": {
+          "type": "boolean",
+          "description": "Whether Section 2 of the English course is unlocked."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last progress update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "profileName",
+        "profileHandle",
+        "uiLanguage",
+        "activeCourse",
+        "xp",
+        "todayXp",
+        "todayLessons",
+        "todayPerfectLessons",
+        "streak",
+        "streakFrozen",
+        "gems",
+        "hearts",
+        "maxHearts",
+        "doubleXpLessons",
+        "soundEnabled",
+        "completedNodeIds",
+        "claimedChestIds",
+        "claimedQuestIds",
+        "lastStudyDate",
+        "section2UzUnlocked",
+        "section2EnUnlocked",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProgress"
+      },
+      "description": "Private owner-only user profile and Duolingo Uzbek learning progress document."
+    }
+  }
+}
